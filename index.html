@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Juntos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Botão admin completamente invisível (mantém área clicável). Fica no canto superior direito. -->
+        <div class="admin-invisible-btn" id="adminInvisibleBtn"></div>
+
+        <!-- Banner rotativo - APENAS na página principal -->
+        <div class="banner-container" id="bannerContainer">
+            <div class="banner-slide" id="bannerSlide1"></div>
+            <div class="banner-slide" id="bannerSlide2"></div>
+            <div class="banner-slide" id="bannerSlide3"></div>
+        </div>
+
+        <div class="container" id="mainContainer">
+            <div id="cadastroPage">
+                <h1><i class="fas fa-user-plus"></i> Cadastro</h1>
+                <form id="cadastroForm">
+                    <div class="form-group">
+                        <label for="nome"><i class="fas fa-user"></i> Nome Completo</label>
+                        <input type="text" id="nome" required placeholder="Digite seu nome completo">
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp"><i class="fas fa-phone"></i> WhatsApp</label>
+                        <input type="tel" id="whatsapp" required placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> E-mail</label>
+                        <input type="email" id="email" required placeholder="seu@email.com">
+                    </div>
+                    <div class="button-group">
+                        <button type="submit"><i class="fas fa-check"></i> Confirmar Cadastro</button>
+                        <button type="button" id="whatsappDirectBtn" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal de download -->
+        <div class="download-modal" id="downloadModal">
+            <div class="download-modal-content">
+                <div class="download-icon">
+                    <i class="fas fa-file-download"></i>
+                </div>
+                <h2>Cadastro Realizado com Sucesso!</h2>
+                <p>Obrigado por se cadastrar. Agora você pode baixar seu material exclusivo.</p>
+                
+                <!-- Barra de progresso para download -->
+                <div class="download-progress-container">
+                    <div class="progress-container" id="downloadProgressContainer">
+                        <div class="progress-bar" id="downloadProgressBar"></div>
+                    </div>
+                    <div class="progress-text" id="downloadProgressText">0%</div>
+                </div>
+                
+                <div class="button-group">
+                    <button id="downloadEbookBtn" class="download-btn"><i class="fas fa-download"></i> Baixar E-book</button>
+                    <button id="closeDownloadModal" class="back-btn"><i class="fas fa-times"></i> Fechar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="password-modal" id="adminPasswordModal">
+            <div class="password-modal-content">
+                <h2><i class="fas fa-lock"></i> Acesso Administrativo</h2>
+                <div class="form-group">
+                    <label for="adminPassword">Senha de Administrador</label>
+                    <input type="password" id="adminPassword" required placeholder="Digite a senha de administrador">
+                </div>
+                <button id="submitAdminPassword"><i class="fas fa-key"></i> Acessar</button>
+                <button class="back-btn" id="backFromAdminLogin"><i class="fas fa-arrow-left"></i> Voltar</button>
+                <button class="link-btn" id="recoverAdminPassword"><i class="fas fa-unlock"></i> Recuperar acesso administrativo</button>
+            </div>
+        </div>
+
+        <div class="password-modal" id="recoveryModal">
+            <div class="password-modal-content">
+                <h2><i class="fas fa-unlock-alt"></i> Recuperação de Acesso</h2>
+                <p>Para recuperar o acesso administrativo, digite o número de WhatsApp configurado para recuperação:</p>
+                <div class="form-group">
+                    <label for="recoveryWhatsApp">WhatsApp de Recuperação</label>
+                    <input type="tel" id="recoveryWhatsApp" required placeholder="(00) 00000-0000">
+                </div>
+                <button id="sendRecoveryCode"><i class="fas fa-paper-plane"></i> Enviar Código</button>
+                <button class="back-btn" id="backFromRecovery"><i class="fas fa-arrow-left"></i> Voltar</button>
+            </div>
+        </div>
+
+        <div class="password-modal" id="recoveryCodeModal">
+            <div class="password-modal-content">
+                <h2><i class="fas fa-key"></i> Código de Recuperação</h2>
+                <p>Um código de 4 dígitos foi enviado para o WhatsApp configurado. Digite-o abaixo para redefinir sua senha administrativa.</p>
+                <div class="form-group">
+                    <label for="inputRecoveryCode">Código de Recuperação</label>
+                    <input type="text" id="inputRecoveryCode" required placeholder="Digite o código de 4 dígitos" maxlength="4">
+                </div>
+                <button id="verifyRecoveryCode"><i class="fas fa-check-circle"></i> Verificar Código</button>
+                <button class="back-btn" id="backFromCode"><i class="fas fa-arrow-left"></i> Voltar</button>
+            </div>
+        </div>
+
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="config"><i class="fas fa-cog"></i> Configuração</button>
+                <button class="admin-tab" data-tab="colors"><i class="fas fa-palette"></i> Cores</button>
+                <button class="admin-tab" data-tab="banner"><i class="fas fa-images"></i> Banner</button>
+                <button class="admin-tab" data-tab="ebook"><i class="fas fa-file-pdf"></i> E-book</button>
+                <button class="admin-tab" data-tab="security"><i class="fas fa-shield-alt"></i> Segurança</button>
+                <button class="admin-tab" data-tab="clients"><i class="fas fa-users"></i> Clientes</button>
+            </div>
+            <div class="admin-content">
+                <div class="tab-content active" id="config-tab">
+                    <button class="back-btn" id="backFromConfig"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <h2><i class="fas fa-cog"></i> Configuração da Página</h2>
+                    
+                    <div class="feature-card">
+                        <h3>Configurações do WhatsApp</h3>
+                        <div class="form-group">
+                            <label for="whatsappNumber">Número do WhatsApp para Contato</label>
+                            <input type="tel" id="whatsappNumber" placeholder="(00) 00000-0000">
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsappMessage">Mensagem Padrão do WhatsApp</label>
+                            <textarea id="whatsappMessage" rows="3" placeholder="Digite a mensagem padrão que será enviada quando usuários clicarem no botão do WhatsApp"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="recoveryWhatsAppConfig">WhatsApp para Recuperação de Senha</label>
+                            <input type="tel" id="recoveryWhatsAppConfig" placeholder="(00) 00000-0000">
+                            <small style="display:block; margin-top:5px; color:#6c757d;">Este número receberá códigos de recuperação de senha administrativa</small>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>Configurações de Redirecionamento</h3>
+                        <div class="form-group">
+                            <label for="destinationLink">Link de Destino após Cadastro</label>
+                            <input type="url" id="destinationLink" placeholder="https://exemplo.com">
+                            <small style="display:block; margin-top:5px; color:#6c757d;">Deixe em branco para usar o download de e-book</small>
+                        </div>
+                    </div>
+                    
+                    <button id="saveConfig"><i class="fas fa-save"></i> Salvar Configurações</button>
+                </div>
+                
+                <div class="tab-content" id="colors-tab">
+                    <button class="back-btn" id="backFromColors"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <h2><i class="fas fa-palette"></i> Personalização de Cores</h2>
+                    
+                    <div class="feature-card">
+                        <h3>Editor de Cores Completo</h3>
+                        <p>Personalize todas as cores do seu site. As alterações serão aplicadas imediatamente.</p>
+                        
+                        <div class="color-editor">
+                            <div class="color-variable">
+                                <label for="colorPrimary">Cor Primária:</label>
+                                <input type="color" id="colorPrimary" value="#4361ee">
+                                <div class="color-preview" id="previewPrimary" style="background-color: #4361ee"></div>
+                            </div>
+                            
+                            <div class="color-variable">
+                                <label for="colorSecondary">Cor Secundária:</label>
+                                <input type="color" id="colorSecondary" value="#3a0ca3">
+                                <div class="color-preview" id="previewSecondary" style="background-color: #3a0ca3"></div>
+                            </div>
+                            
+                            <div class="color-variable">
+                                <label for="colorSuccess">Cor de Sucesso:</label>
+                                <input type="color" id="colorSuccess" value="#4cc9f0">
+                                <div class="color-preview" id="previewSuccess" style="background-color: #4cc9f0"></div>
+                            </div>
+                            
+                            <div class="color-variable">
+                                <label for="colorAccent">Cor de Destaque:</label>
+                                <input type="color" id="colorAccent" value="#7209b7">
+                                <div class="color-preview" id="previewAccent" style="background-color: #7209b7"></div>
+                            </div>
+                            
+                            <div class="color-variable">
+                                <label for="colorText">Cor do Texto:</label>
+                                <input type="color" id="colorText" value="#2b2d42">
+                                <div class="color-preview" id="previewText" style="background-color: #2b2d42"></div>
+                            </div>
+                            
+                            <div class="color-variable">
+                                <label for="colorBackground">Cor de Fundo:</label>
+                                <input type="color" id="colorBackground" value="#ffffff">
+                                <div class="color-preview" id="previewBackground" style="background-color: #ffffff; border: 1px solid #ddd"></div>
+                            </div>
+                        </div>
+                        
+                        <button id="saveColors"><i class="fas fa-save"></i> Salvar Esquema de Cores</button>
+                        <button id="resetColors" style="background: #6c757d; margin-left: 10px;"><i class="fas fa-undo"></i> Restaurar Cores Padrão</button>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="banner-tab">
+                    <button class="back-btn" id="backFromBanner"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <h2><i class="fas fa-images"></i> Configuração do Banner</h2>
+                    
+                    <div class="feature-card">
+                        <h3>Banner Rotativo</h3>
+                        <p>Adicione até 3 imagens para criar um banner rotativo no topo da página.</p>
+                        
+                        <div class="form-group">
+                            <label for="bannerImage1">Banner 1:</label>
+                            <div class="banner-upload-btn">
+                                <div class="banner-upload-btn-content">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Selecionar Imagem 1</p>
+                                </div>
+                                <input type="file" id="bannerImage1" accept="image/*" class="banner-upload">
+                            </div>
+                            <div class="banner-preview" id="bannerPreview1"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bannerImage2">Banner 2:</label>
+                            <div class="banner-upload-btn">
+                                <div class="banner-upload-btn-content">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Selecionar Imagem 2</p>
+                                </div>
+                                <input type="file" id="bannerImage2" accept="image/*" class="banner-upload">
+                            </div>
+                            <div class="banner-preview" id="bannerPreview2"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bannerImage3">Banner 3:</label>
+                            <div class="banner-upload-btn">
+                                <div class="banner-upload-btn-content">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Selecionar Imagem 3</p>
+                                </div>
+                                <input type="file" id="bannerImage3" accept="image/*" class="banner-upload">
+                            </div>
+                            <div class="banner-preview" id="bannerPreview3"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bannerInterval">Intervalo de Transição (segundos):</label>
+                            <input type="number" id="bannerInterval" min="3" max="10" value="5">
+                        </div>
+                        
+                        <button id="saveBannerConfig"><i class="fas fa-save"></i> Salvar Configurações do Banner</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="ebook-tab">
+                    <button class="back-btn" id="backFromEbook"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <h2><i class="fas fa-file-pdf"></i> Configuração do E-book</h2>
+                    
+                    <div class="feature-card">
+                        <h3>Upload de E-book</h3>
+                        <p>Faça upload de um arquivo PDF para ser disponibilizado como isca digital após o cadastro.</p>
+                        
+                        <div class="form-group">
+                            <label>Selecionar Arquivo PDF:</label>
+                            <div class="banner-upload-btn">
+                                <div class="banner-upload-btn-content">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Selecionar Arquivo PDF</p>
+                                </div>
+                                <input type="file" id="ebookFile" accept=".pdf">
+                            </div>
+                            <!-- Barra de progresso para upload -->
+                            <div class="upload-progress-container">
+                                <div class="progress-container" id="uploadProgressContainer">
+                                    <div class="progress-bar" id="uploadProgressBar"></div>
+                                </div>
+                                <div class="progress-text" id="uploadProgressText">0%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ebookTitle">Título do E-book:</label>
+                            <input type="text" id="ebookTitle" placeholder="Título do seu e-book">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ebookDescription">Descrição do E-book:</label>
+                            <textarea id="ebookDescription" rows="3" placeholder="Breve descrição do conteúdo do e-book"></textarea>
+                        </div>
+                        
+                        <button id="saveEbookConfig"><i class="fas fa-save"></i> Salvar Configurações do E-book</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="security-tab">
+                    <button class="back-btn" id="backFromSecurity"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <h2><i class="fas fa-shield-alt"></i> Configurações de Segurança</h2>
+                    
+                    <div class="feature-card">
+                        <h3>Alterar Senha Administrativa</h3>
+                        <div class="form-group">
+                            <label for="currentPassword">Senha Atual</label>
+                            <input type="password" id="currentPassword" placeholder="Digite sua senha atual">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">Nova Senha</label>
+                            <input type="password" id="newPassword" placeholder="Digite a nova senha">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirmar Nova Senha</label>
+                            <input type="password" id="confirmPassword" placeholder="Confirme a nova senha">
+                        </div>
+                        <button id="changeAdminPassword"><i class="fas fa-key"></i> Alterar Senha</button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>Exportar Dados</h3>
+                        <p>Exporte os dados dos clientes cadastrados para backup ou análise.</p>
+                        <div class="export-options">
+                            <button id="exportCSV" class="export-btn csv"><i class="fas fa-file-csv"></i> Exportar CSV</button>
+                            <button id="exportPDF" class="export-btn"><i class="fas fa-file-pdf"></i> Exportar PDF</button>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>Limpar Dados</h3>
+                        <p>Remova todos os dados de clientes cadastrados. Esta ação não pode ser desfeita.</p>
+                        <button id="deleteAllData" class="delete-all-btn"><i class="fas fa-trash"></i> Excluir Todos os Dados</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="clients-tab">
+                    <button class="back-btn" id="backFromClients"><i class="fas fa-arrow-left"></i> Voltar</button>
+                    <h2><i class="fas fa-users"></i> Clientes Cadastrados</h2>
+                    
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="clientSearch" placeholder="Buscar cliente por nome, e-mail ou WhatsApp...">
+                    </div>
+                    
+                    <div class="client-list" id="clientList">
+                        <!-- Os clientes serão listados aqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="#" class="whatsapp-float" id="whatsappBtn" target="_blank" style="display: none;">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+        <div class="notification" id="notification">
+            <i class="fas fa-check-circle"></i>
+            <span id="notificationText"></span>
+        </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
